@@ -1,0 +1,35 @@
+# GRPO Training Configuration
+
+model:
+  name: "LiquidAI/LFM2.5-VL-1.6B"
+  device: "cuda"  # or "cpu"
+  load_in_8bit: false
+  load_in_4bit: false
+
+data:
+  dataset_path: "data/dataset.json"
+  image_root: null  # Optional root directory for image paths
+  val_ratio: 0.2
+  random_seed: 42
+
+reward:
+  strategy: "fuzzy"  # Options: exact_match, contains, fuzzy, keywords, multi_class, regex
+  partial_credit: true
+  scale: 1.0
+  penalty_for_length: false
+  max_length: 256
+
+training:
+  learning_rate: 1.0e-5
+  batch_size: 4
+  group_size: 4  # Number of rollouts per sample for GRPO
+  num_epochs: 3
+  max_grad_norm: 1.0
+  temperature: 0.7  # Sampling temperature for generation
+  kl_penalty: 0.1  # KL divergence penalty coefficient
+  save_path: "checkpoints/final_model"
+
+logging:
+  use_wandb: false
+  project_name: "tpu-rl-diagnostic"
+  log_interval: 10
